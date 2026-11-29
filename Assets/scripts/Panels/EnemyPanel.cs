@@ -11,7 +11,7 @@ public class EnemyPanel : MonoBehaviour
     public void SetEnemy(BaseEnemy enemy)
     {
         this.enemy = Instantiate(enemy);
-        name = enemy.enemyName;
+        name = enemy.enemyName.whi
         enemyImage.sprite = enemy.enemySprite;
         enemyImage.color = enemy.isUnlocked ? Color.white : Color.black;
         if (SaveManager.Instance.selectedProfile.enemiesFound.Contains(name))

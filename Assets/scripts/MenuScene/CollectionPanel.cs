@@ -3,11 +3,13 @@ using UnityEngine;
 
 public class CollectionPanel : BasePanel
 {
+    public static CollectionPanel Instance;
     public List<GameObject> panels;
 
-
-    private void Start()
+    private void Awake()
     {
+        if (Instance == null)
+            Instance = this;
     }
     public GameObject GetPanel(string name)
     {
@@ -20,6 +22,11 @@ public class CollectionPanel : BasePanel
         }
         return null;
     }
+    public override void ClosePanel()
+    {
+        base.ClosePanel();
+        ClosePanels();
+    }
     public void ClosePanels()
     {
         foreach (GameObject panel in panels)
@@ -27,16 +34,4 @@ public class CollectionPanel : BasePanel
             panel.SetActive(false);
         }
     }
-    public void OpenEnemyPanel()
-    {
-        ClosePanels();
-        foreach (GameObject panel in panels)
-        {
-            if (panel.name == "EnemiesPanel")
-            {
-                panel.SetActive(true);
-            }
-        }
-    }
-
 }

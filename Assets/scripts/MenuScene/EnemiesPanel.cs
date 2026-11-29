@@ -1,6 +1,6 @@
 using UnityEngine;
 using Enemy;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 using System.Collections.Generic;
 public class EnemiesPanel : BasePanel
 {
@@ -10,8 +10,7 @@ public class EnemiesPanel : BasePanel
     public Transform content;
     public EnemyDescriptionPanel descriptionPanel;
 
-
-    void Start()
+    private void Awake()
     {
         enemies = Resources.LoadAll<BaseEnemy>("EnemySO");
         foreach (BaseEnemy enemy in enemies)
@@ -21,17 +20,27 @@ public class EnemiesPanel : BasePanel
             instance.transform.SetParent(content);
             enemyImages.Add(instance);
             instance.GetComponent<EnemyPanel>().descriptionPanel = descriptionPanel;
+            if (SaveManager.Instance.selectedProfile.enemiesFound.Contains(enemy.enemyName))
+            {
+                UnlockEnemy(enemy.enemyName);
+            }
         }
     }
     public override void OpenPanel()
     {
-        base.OpenPanel();
+        CollectionPanel.Instance.ClosePanels();
+        ResetEnemies();
+        gameObject.SetActive(true);
         foreach (BaseEnemy enemy in enemies)
         {
-            if (enemy.isUnlocked)
+            if (SaveManager.Instance.selectedProfile.enemiesFound.Contains(enemy.enemyName))
             {
                 UnlockEnemy(enemy.enemyName);
             }
+            //if (enemy.isUnlocked)
+            //{
+            //    UnlockEnemy(enemy.enemyName);
+            //}
         }
     }
     public void UnlockEnemy(string enemyName)
@@ -45,7 +54,7 @@ public class EnemiesPanel : BasePanel
                 {
                     if (image.name == enemyName)
                     {
-                        image.GetComponent<Image>().tintColor = Color.white;
+                        image.GetComponent<Image>().color = Color.white;
                     }
                 }
             }
@@ -53,9 +62,13 @@ public class EnemiesPanel : BasePanel
     }
     public void ResetEnemies()
     {
+        foreach (BaseEnemy enemy in enemies)
+            enemy.isUnlocked = false;
+
         foreach (GameObject image in enemyImages)
         {
-            image.GetComponent<Image>().tintColor = Color.black;
+            if (image.GetComponent<Image>() != null)
+                image.GetComponent<Image>().color = Color.black;
         }
     }
     public void CheckEnemies(List<string> names)
