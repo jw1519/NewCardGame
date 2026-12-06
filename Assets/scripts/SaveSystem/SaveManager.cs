@@ -14,6 +14,7 @@ public class SaveManager : MonoBehaviour
     public static SaveManager Instance { get; private set; }
 
     public List<ISave> saveableObjects = new List<ISave>();
+    public List<ISaveProfile> saveToProfile = new List<ISaveProfile>();
     FileDataHandler dataHandler;
     public FileDataHandler profileHandler {  get; private set; }
     GameData gameData;
@@ -42,6 +43,7 @@ public class SaveManager : MonoBehaviour
     {
         if (!SceneManager.GetSceneByName("GameScene").isLoaded) return;
         saveableObjects = FindAllSavableObjects();
+        //saveToProfile = FindAllSavableObjectsForProfile();
         if (loadOnStart)
         {
             LoadGame();
@@ -56,7 +58,6 @@ public class SaveManager : MonoBehaviour
         profileHandler = new FileDataHandler(Application.persistentDataPath, name);
         ProfileData data = new ProfileData();
         data.profileName = name;
-        //profileData.Add(data);
         selectedProfile = data;
     }
     public void LoadProf(string profileName)
@@ -74,11 +75,17 @@ public class SaveManager : MonoBehaviour
             return;
         }
         selectedProfile = profileHandler.LoadProfile();
-        if (UIManager.instance.GetPanel("CollectionPanel").GetComponent<CollectionPanel>() != null)
-        {
-            EnemiesPanel panel = UIManager.instance.GetPanel("CollectionPanel").GetComponent<CollectionPanel>().GetPanel("EnemiesPanel").GetComponent<EnemiesPanel>();
-            panel.CheckEnemies(selectedProfile.enemiesFound);
-        }
+
+        //foreach (ISaveProfile savable in saveToProfile)
+        //{
+        //    savable.LoadProfile(selectedProfile);
+        //}
+
+        //if (UIManager.instance.GetPanel("CollectionPanel").GetComponent<CollectionPanel>() != null)
+        //{
+        //    EnemiesPanel panel = UIManager.instance.GetPanel("CollectionPanel").GetComponent<CollectionPanel>().GetPanel("EnemiesPanel").GetComponent<EnemiesPanel>();
+        //    panel.CheckEnemies(selectedProfile.enemiesFound);
+        //}
     }
     public void SaveProfile()
     {
@@ -124,6 +131,12 @@ public class SaveManager : MonoBehaviour
         IEnumerable<ISave> savableObjects = FindObjectsByType<MonoBehaviour>().OfType<ISave>();
         return new List<ISave>(savableObjects);
     }
+    private List<ISaveProfile> FindAllSavableObjectsForProfile()
+    {
+        IEnumerable<ISaveProfile> savableObjects = FindObjectsByType<MonoBehaviour>().OfType<ISaveProfile>();
+        return new List<ISaveProfile>(savableObjects);
+    }
+
     public void AddFoundEnemy(string enemyName)
     {
         if (!selectedProfile.enemiesFound.Contains(enemyName))

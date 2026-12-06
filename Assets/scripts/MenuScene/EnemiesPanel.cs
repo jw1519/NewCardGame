@@ -2,7 +2,7 @@ using UnityEngine;
 using Enemy;
 using UnityEngine.UI;
 using System.Collections.Generic;
-public class EnemiesPanel : BasePanel
+public class EnemiesPanel : BasePanel, ISaveProfile
 {
     public BaseEnemy[] enemies;
     List<GameObject> enemyImages = new List<GameObject>();
@@ -29,7 +29,7 @@ public class EnemiesPanel : BasePanel
     public override void OpenPanel()
     {
         CollectionPanel.Instance.ClosePanels();
-        ResetEnemies();
+        //ResetEnemies();
         gameObject.SetActive(true);
         foreach (BaseEnemy enemy in enemies)
         {
@@ -37,10 +37,6 @@ public class EnemiesPanel : BasePanel
             {
                 UnlockEnemy(enemy.enemyName);
             }
-            //if (enemy.isUnlocked)
-            //{
-            //    UnlockEnemy(enemy.enemyName);
-            //}
         }
     }
     public void UnlockEnemy(string enemyName)
@@ -73,7 +69,6 @@ public class EnemiesPanel : BasePanel
     }
     public void CheckEnemies(List<string> names)
     {
-        ResetEnemies();
         foreach(BaseEnemy enemy in enemies)
         {
             if (names.Contains(enemy.enemyName))
@@ -82,5 +77,16 @@ public class EnemiesPanel : BasePanel
                 enemy.isUnlocked = false;
 
         }
+    }
+
+    public void SaveProfile(ProfileData profileData)
+    {
+        
+    }
+
+    public void LoadProfile(ProfileData profileData)
+    {
+        ResetEnemies();
+        CheckEnemies(profileData.enemiesFound);
     }
 }
