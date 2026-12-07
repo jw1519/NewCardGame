@@ -138,7 +138,7 @@ public class MapPanel : BasePanel, ISave
                             grid[x, y].InIt(x, y, RoomType.Treasure);
                             grid[x, y].SetSprite(roomSprites[3]);
                             TreasurePanel panel = AssetManager.Instance.GetAsset("UIManager").GetComponent<UIManager>().GetPanel("TreasurePanel").GetComponent<TreasurePanel>();
-                            room.GetComponent<TreasureRoom>().RoomSetUp(panel.GetRelic());
+                            room.GetComponent<TreasureRoom>().RoomSetUp(panel.GetRandomRelic());
                         }
                         break;
                     default:
@@ -204,7 +204,7 @@ public class MapPanel : BasePanel, ISave
                         isCleared = room.isCleared,
                         isRevealed = room.isRevealed,
                         roomType = room.roomType,
-                        enemyName = combat.enemyToSpawn.name,
+                        componentName = combat.enemyToSpawn.name,
                         enemyAmount = combat.enemyAmount,
 
                     };
@@ -221,7 +221,7 @@ public class MapPanel : BasePanel, ISave
                         isCleared = room.isCleared,
                         isRevealed = room.isRevealed,
                         roomType = room.roomType,
-                        enemyName = combat.enemyToSpawn.name,
+                        componentName = combat.enemyToSpawn.name,
                         enemyAmount = combat.enemyAmount,
 
                     };
@@ -238,8 +238,10 @@ public class MapPanel : BasePanel, ISave
                         isCleared = room.isCleared,
                         isRevealed = room.isRevealed,
                         roomType = room.roomType,
-                        enemyName = treasure.treasure.itemName,
+                        componentName = treasure.treasure.itemName,
                     };
+                    data.rooms = data.rooms ?? new GameData.RoomData[mapWidth * mapHeight];
+                    data.rooms[room.x * mapHeight + room.y] = roomData;
                 }
                 else
                 {
@@ -254,8 +256,6 @@ public class MapPanel : BasePanel, ISave
                     data.rooms = data.rooms ?? new GameData.RoomData[mapWidth * mapHeight];
                     data.rooms[room.x * mapHeight + room.y] = roomData;
                 }
-
-
             }
         }
     }
@@ -285,14 +285,14 @@ public class MapPanel : BasePanel, ISave
                         grid[x, y].InIt(x, y, RoomType.Normal);
                         grid[x, y].SetSprite(roomSprites[0]);
                         CombatRoom combat = room.GetComponent<CombatRoom>();
-                        combat.RoomSetUp(Resources.Load<BaseEnemy>("EnemySO/" + roomData.enemyName), roomData.enemyAmount);
+                        combat.RoomSetUp(Resources.Load<BaseEnemy>("EnemySO/" + roomData.componentName), roomData.enemyAmount);
                         break;
                     case RoomType.Boss:
                         grid[x, y] = room.AddComponent<CombatRoom>();
                         grid[x, y].InIt(x, y, RoomType.Boss);
                         grid[x, y].SetSprite(roomSprites[1]);
                         CombatRoom boss = room.GetComponent<CombatRoom>();
-                        boss.RoomSetUp(Resources.Load<BaseEnemy>("EnemySO/" + roomData.enemyName), roomData.enemyAmount);
+                        boss.RoomSetUp(Resources.Load<BaseEnemy>("EnemySO/" + roomData.componentName), roomData.enemyAmount);
                         break;
                     case RoomType.Shop:
                         grid[x, y] = room.AddComponent<BaseRoom>();
@@ -301,7 +301,7 @@ public class MapPanel : BasePanel, ISave
                         break;
                     case RoomType.Treasure:
                         grid[x, y] = room.AddComponent<TreasureRoom>();
-                        grid[x, y].GetComponent<TreasureRoom>().RoomSetUp(Resources.Load<Relic>("RelicSO/" + roomData.enemyName));
+                        grid[x, y].GetComponent<TreasureRoom>().RoomSetUp(Resources.Load<Relic>("RelicSO/" + roomData.componentName));
                         grid[x, y].InIt(x, y, RoomType.Treasure);
                         grid[x, y].SetSprite(roomSprites[3]);
                         break;

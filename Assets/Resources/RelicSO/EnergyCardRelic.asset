@@ -20,5 +20,6 @@ MonoBehaviour:
   characterUI: {fileID: 0}
   relicType: 0
   abilityValue: 0
+  isEquiped: 0
   extraCard: {fileID: 11400000, guid: b6c981abb67d21c4eba531dbda69853a, type: 2}
   cardAmount: 2

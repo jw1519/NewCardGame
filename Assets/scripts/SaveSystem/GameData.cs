@@ -42,7 +42,7 @@ public class GameData
         public bool isCleared = false;
         public bool isRevealed = false;
         public RoomType roomType = RoomType.Normal;
-        public string enemyName;
+        public string componentName;
         public int enemyAmount;
     }
     [System.Serializable]

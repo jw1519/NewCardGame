@@ -12,7 +12,8 @@ public class TreasureRoom : BaseRoom
     }
     public void RoomSetUp(Relic item)
     {
-        treasure = Instantiate(item);
+        if (item != null)
+            treasure = Instantiate(item);
     }
     public override void EnterRoom()
     {

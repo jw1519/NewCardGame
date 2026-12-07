@@ -31,7 +31,7 @@ public class TreasurePanel : BasePanel
         treasureDescrition.text = currentTreasure.description;
         treasureImage.sprite = treasure.itemSprite;
     }
-    public Relic GetRelic()
+    public Relic GetRandomRelic()
     {
         int index = Random.Range(0, treasures.Count);
         return treasures[index];

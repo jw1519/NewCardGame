@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using Unity.IO.LowLevel.Unsafe;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,8 +14,9 @@ public class SaveManager : MonoBehaviour
 
     public List<ISave> saveableObjects = new List<ISave>();
     public List<ISaveProfile> saveToProfile = new List<ISaveProfile>();
+
     FileDataHandler dataHandler;
-    public FileDataHandler profileHandler {  get; private set; }
+    FileDataHandler profileHandler;
     GameData gameData;
 
     public ProfileData selectedProfile;
@@ -62,9 +62,10 @@ public class SaveManager : MonoBehaviour
     }
     public void LoadProf(string profileName)
     {
-        profileHandler = new FileDataHandler(Application.persistentDataPath, "Profile " + LoadProfile.SelectedProfile);
-        dataHandler = new FileDataHandler(Application.persistentDataPath, selectedProfile.profileName + " game");
-        if (profileHandler.LoadProfile() == null)
+        profileHandler = new FileDataHandler(Application.persistentDataPath, profileName);
+        selectedProfile = profileHandler.LoadProfile();
+
+        if (selectedProfile == null)
         {
             NewProfile(profileName);
             return;
@@ -74,12 +75,13 @@ public class SaveManager : MonoBehaviour
             UIManager.instance.GetPanel("ProfileSelectPanel").ClosePanel();
             return;
         }
-        selectedProfile = profileHandler.LoadProfile();
 
-        //foreach (ISaveProfile savable in saveToProfile)
-        //{
-        //    savable.LoadProfile(selectedProfile);
-        //}
+        dataHandler = new FileDataHandler(Application.persistentDataPath, selectedProfile.savedGameDataName);
+        gameData = dataHandler.Load();
+        foreach (ISaveProfile savable in saveToProfile)
+        {
+            savable.LoadProfile(selectedProfile);
+        }
 
         //if (UIManager.instance.GetPanel("CollectionPanel").GetComponent<CollectionPanel>() != null)
         //{
@@ -89,8 +91,12 @@ public class SaveManager : MonoBehaviour
     }
     public void SaveProfile()
     {
-        profileHandler = new FileDataHandler(Application.persistentDataPath, selectedProfile.profileName);
+        foreach (ISaveProfile savable in saveToProfile)
+        {
+            savable.SaveProfile(selectedProfile);
+        }
         selectedProfile.savedGameDataName = selectedProfile.profileName + " game";
+        profileHandler = new FileDataHandler(Application.persistentDataPath, selectedProfile.profileName);
         profileHandler.SaveProfile(selectedProfile);
     }
     public void NewGame()
