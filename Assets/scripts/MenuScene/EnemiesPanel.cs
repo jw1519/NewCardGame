@@ -29,7 +29,8 @@ public class EnemiesPanel : BasePanel, ISaveProfile
     public override void OpenPanel()
     {
         CollectionPanel.Instance.ClosePanels();
-        //ResetEnemies();
+        descriptionPanel.Reset();
+        ResetEnemies();
         gameObject.SetActive(true);
         foreach (BaseEnemy enemy in enemies)
         {
@@ -50,7 +51,7 @@ public class EnemiesPanel : BasePanel, ISaveProfile
                 {
                     if (image.name == enemyName)
                     {
-                        image.GetComponent<Image>().color = Color.white;
+                        image.GetComponent<EnemyPanel>().Unlock();
                     }
                 }
             }
@@ -63,8 +64,7 @@ public class EnemiesPanel : BasePanel, ISaveProfile
 
         foreach (GameObject image in enemyImages)
         {
-            if (image.GetComponent<Image>() != null)
-                image.GetComponent<Image>().color = Color.black;
+            image.GetComponent<EnemyPanel>().Lock();
         }
     }
     public void CheckEnemies(List<string> names)

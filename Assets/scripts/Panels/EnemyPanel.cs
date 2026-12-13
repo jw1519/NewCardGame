@@ -15,15 +15,19 @@ public class EnemyPanel : MonoBehaviour
         enemyImage.sprite = enemy.enemySprite;
         enemyImage.color = enemy.isUnlocked ? Color.white : Color.black;
         if (SaveManager.Instance.selectedProfile.enemiesFound.Contains(name))
-        {
-            enemy.isUnlocked = true;
             Unlock();
-        }
+        else
+            Lock();
     }
     public void Unlock()
     {
         enemy.isUnlocked = true;
         enemyImage.color = Color.white;
+    }
+    public void Lock()
+    {
+        enemy.isUnlocked = false;
+        enemyImage.color = Color.black;
     }
     public void OnClick()
     {

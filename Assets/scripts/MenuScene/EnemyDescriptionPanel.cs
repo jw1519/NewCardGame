@@ -11,11 +11,13 @@ public class EnemyDescriptionPanel : BasePanel
 
     public void SetEnemy(BaseEnemy enemy)
     {
+        Image.enabled = true;
         if (enemy.isUnlocked)
         {
             nameText.text = enemy.enemyName;
             descriptionText.text = enemy.description;
             Image.sprite = enemy.enemySprite;
+            Image.color = Color.white;
         }
         else
         {
@@ -24,5 +26,11 @@ public class EnemyDescriptionPanel : BasePanel
             Image.sprite = enemy.enemySprite;
             Image.color = Color.gray;
         }
+    }
+    public void Reset()
+    {
+        descriptionText.text = "";
+        nameText.text = "";
+        Image.enabled = false;
     }
 }
