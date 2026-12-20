@@ -20,7 +20,7 @@ MonoBehaviour:
   defenceSprite: {fileID: 21300000, guid: c07d8f2ef21dc634395f674f8766dcf6, type: 3}
   abilitySprite: {fileID: 21300000, guid: 0ad037c82e017d7429742ed757e5dafa, type: 3}
   enemyName: Gnomes  In a Trench Coat
-  enemyType: 0
+  enemyType: 1
   description: This is a disguise as there are 2 to 3 gnomes in a trench coat
   health: 0
   maxHealth: 60
@@ -34,7 +34,7 @@ MonoBehaviour:
   abilityEffect: {fileID: 0}
   goldOnDefeat: 0
   hasDied: 0
-  isSummon: 0
+  isSummon: 1
   isUnlocked: 0
   activeEffects: []
   enemy: {fileID: 11400000, guid: 1607085489b3ef04b90f3b5f3e6c5179, type: 2}

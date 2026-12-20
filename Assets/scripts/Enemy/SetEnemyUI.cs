@@ -148,7 +148,7 @@ namespace Enemy
             {
                 DisableUI();
                 enemy.ChangeAnimation("Die");
-                AssetManager.Instance.GetAsset("CombatManager").GetComponent<CombatManager>().RemoveFromCombat(gameObject);
+                AssetManager.Instance.GetAsset("CombatManager").GetComponent<CombatManager>().RemoveFromCombat(enemy);
                 GameObject gameWonPanel = UIManager.instance.panelList.Find(panel => panel.name == "GameWonPanel").gameObject;
                 gameWonPanel.GetComponent<GameWonPanel>().UpdateGold(enemy.goldOnDefeat);
                 gameWonPanel.GetComponent<GameWonPanel>().UpdateStats();

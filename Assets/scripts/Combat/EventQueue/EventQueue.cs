@@ -111,7 +111,7 @@ public class EventQueue : MonoBehaviour
                 GameObject newEnemy = AssetManager.Instance.GetAsset("EnemyFactory").GetComponent<EnemyFactory>().CreateEnemy(enemySummon.EnemyToSummon);
                 newEnemy.GetComponent<SetEnemyUI>().enemy.isSummon = true;
                 enemySummon.Summoner.SummonEnemy(newEnemy.GetComponent<SetEnemyUI>().enemy);
-                AssetManager.Instance.GetAsset("GameManager").GetComponent<GameManager>().AddEnemyToCombat(newEnemy);
+                AssetManager.Instance.GetAsset("CombatManager").GetComponent<CombatManager>().AddToCombat(newEnemy);
                 yield return new WaitForSeconds(1); //do animation here
                 break;
             case EnemySplitEvent enemySplit:
@@ -126,10 +126,10 @@ public class EventQueue : MonoBehaviour
                 for (int i = 0; enemySplit.Amount > i; i++)
                 {
                     GameObject obj = enemyFactory.CreateEnemy(enemySplit.EnemyToSpawn);
-                    AssetManager.Instance.GetAsset("GameManager").GetComponent<GameManager>().AddEnemyToCombat(obj);
                     AssetManager.Instance.GetAsset("CombatManager").GetComponent<CombatManager>().AddToCombat(obj);
                 }
-                combatManager.RemoveFromCombat(gameObject);
+                enemySplit.Enemy.health = 0;
+                combatManager.RemoveFromCombat(enemySplit.Enemy);
                 yield return new WaitForSeconds(1);
                 break;
         }

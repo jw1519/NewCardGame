@@ -4,6 +4,7 @@ using Enemy;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -98,23 +99,34 @@ public class CombatManager : MonoBehaviour
             enemy.GetComponent<EnemyCombat>().StartTurn();
         }
     }
-    public void RemoveFromCombat(GameObject enemy)
+    public void RemoveFromCombat(BaseEnemy enemy)
     {
-        if (enemy.GetComponent<SetEnemyUI>().enemy.isSummon) //if the enemy is a summon, destroy it
+        foreach (Transform child in enemyParent)
         {
-            combatOrder.Remove(enemy.gameObject);
-            Destroy(enemy);
-        }
-        else
-        {
-            combatOrder.Remove(enemy.gameObject);
-        }
-        //check combat status
-        bool isenemyAlive = EnemiesAlive();
-        if (isenemyAlive == false)
-        {
-            gameWonPanel.OpenPanel();
-            inCombat = false;
+            if (child != null && child.GetComponentInChildren<Transform>().childCount != 0)
+            {
+                if (child.GetComponentInChildren<SetEnemyUI>().enemy.name == enemy.name && enemy.isAlive == false)
+                {
+                    GameObject gameObject = child.GetComponentInChildren<SetEnemyUI>().gameObject;
+                    if (gameObject.GetComponent<SetEnemyUI>().enemy.isSummon) //if the enemy is a summon, destroy it
+                    {
+                        combatOrder.Remove(gameObject);
+                        Destroy(gameObject);
+                    }
+                    else
+                    {
+                        combatOrder.Remove(gameObject);
+                    }
+
+                    bool isenemyAlive = EnemiesAlive();
+                    if (isenemyAlive == false)
+                    {
+                        gameWonPanel.OpenPanel();
+                        inCombat = false;
+                    }
+                    return;
+                }
+            }
         }
     }
     public GameObject GetEnemy(BaseEnemy enemy)
@@ -140,7 +152,13 @@ public class CombatManager : MonoBehaviour
             }
             if (gameObject.GetComponent<SetEnemyUI>() != null)
             {
-                return true;
+                if (gameObject.GetComponent<SetEnemyUI>().enemy.isAlive == false)
+                {
+                    combatOrder.Remove(gameObject);
+                    return EnemiesAlive();
+                }
+                else
+                    return true;
             }
         }
         return false;

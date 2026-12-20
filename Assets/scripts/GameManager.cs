@@ -77,12 +77,6 @@ public class GameManager : MonoBehaviour, ISave
         combatManager.currentCombatIndex = 0;
         StartCoroutine(combatManager.StartCombat());
     }
-    public void AddEnemyToCombat(GameObject enemy)
-    {
-        enemy.transform.SetParent(enemyPositions.Find(pos => pos.childCount == 0), true);
-        Debug.Log(enemy.transform.parent.name);
-        enemy.transform.localPosition = Vector3.zero;
-    }
     public void EndRound()
     {
         foreach (Transform transform in enemyParent)

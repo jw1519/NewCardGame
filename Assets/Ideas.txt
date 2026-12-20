@@ -54,6 +54,4 @@ gaps between cards in hand sometimes
 weakness doesnt effect the enemies current attack. need to fix this
 relics added cards twice
 
-multiple enemy enemy split event. doesnt work properly. need fix!
-
 relics sometimes dont save on treasure room (think fixed)
