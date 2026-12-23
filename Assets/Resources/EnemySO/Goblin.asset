@@ -35,5 +35,5 @@ MonoBehaviour:
   goldOnDefeat: 12
   hasDied: 0
   isSummon: 0
-  isUnlocked: 0
+  isUnlocked: 1
   activeEffects: []

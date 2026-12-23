@@ -125,6 +125,7 @@ public class EventQueue : MonoBehaviour
                 EnemyFactory enemyFactory = AssetManager.Instance.GetAsset("EnemyFactory").GetComponent<EnemyFactory>();
                 for (int i = 0; enemySplit.Amount > i; i++)
                 {
+                    enemySplit.EnemyToSpawn.enemyID = enemySplit.EnemyToSpawn.enemyName + (i + 1);
                     GameObject obj = enemyFactory.CreateEnemy(enemySplit.EnemyToSpawn);
                     AssetManager.Instance.GetAsset("CombatManager").GetComponent<CombatManager>().AddToCombat(obj);
                 }

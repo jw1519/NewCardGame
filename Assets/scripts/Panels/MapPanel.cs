@@ -197,7 +197,8 @@ public class MapPanel : BasePanel, ISave
                 if (room.roomType == RoomType.Normal)
                 {
                     CombatRoom combat = room as CombatRoom;
-                    GameData.RoomData roomData = new() //error here
+                    Debug.Log(combat);
+                    GameData.RoomData roomData = new() //error here sometimes, need to fix
                     {
                         x = room.x,
                         y = room.y,

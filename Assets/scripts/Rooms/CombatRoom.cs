@@ -12,19 +12,17 @@ public class CombatRoom : BaseRoom
     {
         combatManager = AssetManager.Instance.GetAsset("CombatManager").GetComponent<CombatManager>();
         enemyFactory = AssetManager.Instance.GetAsset("EnemyFactory").GetComponent<EnemyFactory>();
-        enemyToSpawn = enemy;
+        enemyToSpawn = Instantiate(enemy);
         enemyAmount = amount;
     }
     public override void EnterRoom()
     {
-        
         if (roomType == RoomType.Normal)
         {
             for (int i = 0; i < enemyAmount; i++)
             {
+                enemyToSpawn.enemyID = enemyToSpawn.enemyName + (i + 1);
                 GameObject instance = enemyFactory.CreateEnemy(enemyToSpawn);
-                enemyToSpawn.name = enemyToSpawn.enemyName + " " + (i + 1);
-                enemyToSpawn.enemyName = enemyToSpawn.name;
                 combatManager.AddToCombat(instance);
             }
         }

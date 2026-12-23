@@ -105,7 +105,7 @@ public class CombatManager : MonoBehaviour
         {
             if (child != null && child.GetComponentInChildren<Transform>().childCount != 0)
             {
-                if (child.GetComponentInChildren<SetEnemyUI>().enemy.name == enemy.name && enemy.isAlive == false)
+                if (child.GetComponentInChildren<SetEnemyUI>().enemy.enemyID == enemy.enemyID && enemy.isAlive == false)
                 {
                     GameObject gameObject = child.GetComponentInChildren<SetEnemyUI>().gameObject;
                     if (gameObject.GetComponent<SetEnemyUI>().enemy.isSummon) //if the enemy is a summon, destroy it

@@ -25,6 +25,7 @@ namespace Enemy
         public Sprite abilitySprite;
 
         [Header("Stats")]
+        public string enemyID;
         public string enemyName;
         public EnemyType enemyType;
         public string description;
