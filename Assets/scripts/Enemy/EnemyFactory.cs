@@ -26,6 +26,7 @@ namespace Enemy
         public GameObject CreateEnemy(BaseEnemy enemy)
         {
             enemyPrefab.GetComponent<SetEnemyUI>().enemy = Instantiate(enemy);
+            enemyPrefab.name = enemy.enemyName;
             GameObject instance = Instantiate(enemyPrefab);
             return instance;
         }

@@ -23,6 +23,8 @@ public class CombatRoom : BaseRoom
             for (int i = 0; i < enemyAmount; i++)
             {
                 GameObject instance = enemyFactory.CreateEnemy(enemyToSpawn);
+                enemyToSpawn.name = enemyToSpawn.enemyName + " " + (i + 1);
+                enemyToSpawn.enemyName = enemyToSpawn.name;
                 combatManager.AddToCombat(instance);
             }
         }

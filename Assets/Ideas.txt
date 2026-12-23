@@ -55,3 +55,5 @@ weakness doesnt effect the enemies current attack. need to fix this
 relics added cards twice
 
 relics sometimes dont save on treasure room (think fixed)
+
+cards when clicked block the enemy in the centre of the screen. need to fix this (move where cards are displayed or ajust enemy positions)
