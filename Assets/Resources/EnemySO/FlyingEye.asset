@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be8c04c2af0d9fd4d8b658d75c16abfe, type: 3}
-  m_Name: Theif
+  m_Name: FlyingEye
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.Goblin
   enemySprite: {fileID: -4262185617143388622, guid: 6d7cd4f7505dc674c891ca8946cfd98b, type: 3}
   animatorController: {fileID: 9100000, guid: 69bce7be2db9f894693975be65d50d5f, type: 2}

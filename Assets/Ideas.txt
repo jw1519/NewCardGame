@@ -36,6 +36,7 @@ defender that has less health but defence is not got rid of at the end of turn
 
 enemies
 enemies could be chained together. all take damage. all heal the same
+smoke bomb ability that makes player not be able to see enemies next move for a few turns or cant see their health
 
 boss ideas
 a boss that splits into two when on half heath (two/three gnomes in a trench coat)
@@ -57,3 +58,6 @@ relics added cards twice
 cards when clicked block the enemy in the centre of the screen. need to fix this (move where cards are displayed or ajust enemy positions)
 
 save rooms gets an error sometimes unsure why.
+
+stregth and weakeness when they run out reset damage but dont consider if thre is both active. need to fix this
+weakness stacks

@@ -28,6 +28,7 @@ public class CombatRoom : BaseRoom
         }
         else
         {
+            enemyToSpawn.enemyID = enemyToSpawn.enemyName;
             GameObject instance = enemyFactory.CreateEnemy(enemyToSpawn);
             combatManager.AddToCombat(instance);
         }

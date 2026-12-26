@@ -205,7 +205,7 @@ public class MapPanel : BasePanel, ISave
                         isCleared = room.isCleared,
                         isRevealed = room.isRevealed,
                         roomType = room.roomType,
-                        componentName = combat.enemyToSpawn.name,
+                        componentName = combat.enemyToSpawn.enemyName,
                         enemyAmount = combat.enemyAmount,
 
                     };
@@ -222,7 +222,7 @@ public class MapPanel : BasePanel, ISave
                         isCleared = room.isCleared,
                         isRevealed = room.isRevealed,
                         roomType = room.roomType,
-                        componentName = combat.enemyToSpawn.name,
+                        componentName = combat.enemyToSpawn.enemyName,
                         enemyAmount = combat.enemyAmount,
 
                     };
@@ -286,14 +286,20 @@ public class MapPanel : BasePanel, ISave
                         grid[x, y].InIt(x, y, RoomType.Normal);
                         grid[x, y].SetSprite(roomSprites[0]);
                         CombatRoom combat = room.GetComponent<CombatRoom>();
-                        combat.RoomSetUp(Resources.Load<BaseEnemy>("EnemySO/" + roomData.componentName), roomData.enemyAmount);
+                        Debug.Log(roomData.componentName);
+                        string NormalcomponentName = roomData.componentName.Replace(" ", string.Empty);
+                        Debug.Log(NormalcomponentName);
+                        combat.RoomSetUp(Resources.Load<BaseEnemy>("EnemySO/" + NormalcomponentName), roomData.enemyAmount);
                         break;
                     case RoomType.Boss:
                         grid[x, y] = room.AddComponent<CombatRoom>();
                         grid[x, y].InIt(x, y, RoomType.Boss);
                         grid[x, y].SetSprite(roomSprites[1]);
                         CombatRoom boss = room.GetComponent<CombatRoom>();
-                        boss.RoomSetUp(Resources.Load<BaseEnemy>("EnemySO/" + roomData.componentName), roomData.enemyAmount);
+                        Debug.Log(roomData.componentName);
+                        string componentName = roomData.componentName.Replace(" ", string.Empty);
+                        Debug.Log(componentName);
+                        boss.RoomSetUp(Resources.Load<BaseEnemy>("EnemySO/" + componentName), roomData.enemyAmount);
                         break;
                     case RoomType.Shop:
                         grid[x, y] = room.AddComponent<BaseRoom>();
