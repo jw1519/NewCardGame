@@ -286,9 +286,7 @@ public class MapPanel : BasePanel, ISave
                         grid[x, y].InIt(x, y, RoomType.Normal);
                         grid[x, y].SetSprite(roomSprites[0]);
                         CombatRoom combat = room.GetComponent<CombatRoom>();
-                        Debug.Log(roomData.componentName);
                         string NormalcomponentName = roomData.componentName.Replace(" ", string.Empty);
-                        Debug.Log(NormalcomponentName);
                         combat.RoomSetUp(Resources.Load<BaseEnemy>("EnemySO/" + NormalcomponentName), roomData.enemyAmount);
                         break;
                     case RoomType.Boss:
@@ -296,9 +294,7 @@ public class MapPanel : BasePanel, ISave
                         grid[x, y].InIt(x, y, RoomType.Boss);
                         grid[x, y].SetSprite(roomSprites[1]);
                         CombatRoom boss = room.GetComponent<CombatRoom>();
-                        Debug.Log(roomData.componentName);
                         string componentName = roomData.componentName.Replace(" ", string.Empty);
-                        Debug.Log(componentName);
                         boss.RoomSetUp(Resources.Load<BaseEnemy>("EnemySO/" + componentName), roomData.enemyAmount);
                         break;
                     case RoomType.Shop:
