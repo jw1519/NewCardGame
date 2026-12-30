@@ -57,3 +57,5 @@ relics added cards twice (think fixed)
 cards when clicked block the enemy in the centre of the screen. need to fix this (move where cards are displayed or ajust enemy positions)
 
 save rooms gets an error sometimes unsure why.
+
+when either strength or weakness ends it resets cards to normal damage.

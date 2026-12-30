@@ -93,7 +93,6 @@ namespace Enemy
             {
                 health = 0;
                 enemydied?.Invoke();
-
             }
         }
         public virtual void UseAbility(GameObject target)

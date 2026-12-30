@@ -19,7 +19,7 @@ public class StatusEffectDetailsUI : MonoBehaviour
         if (StatusEffectData != null)
         {
             effectDescriptionText.text = StatusEffectData.description;
-            effectIconImage.sprite = StatusEffectData.effectSprite;
+            //effectIconImage.sprite = StatusEffectData.effectSprite;
         }
         if (StatusEffectData.duration <=0)
         {

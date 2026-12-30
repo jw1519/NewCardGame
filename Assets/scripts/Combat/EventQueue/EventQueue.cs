@@ -84,6 +84,7 @@ public class EventQueue : MonoBehaviour
                 else
                 {
                     characterUI.character.ApplyEffect(playerAddStatusEffect.Effect);
+                    playerAddStatusEffect.Effect.ApplyEffect(playerAddStatusEffect.Target);
                     characterUI.EnableStatusEffect(playerAddStatusEffect.Effect);
                 }
                 yield return new WaitForSeconds(1); //do animation here
@@ -107,8 +108,21 @@ public class EventQueue : MonoBehaviour
                 yield return new WaitForSeconds(1); //do animation here
                 break;
             case EnemyAddStatusEffectEvent enemyStatusEffect:
-                BaseEnemy enemy = enemyStatusEffect.Target.GetComponent<SetEnemyUI>().enemy;
-                enemy.ApplyEffect(enemyStatusEffect.statusEffect);
+                SetEnemyUI enemyUI = enemyStatusEffect.Target.GetComponent<SetEnemyUI>();
+                if (enemyStatusEffect.statusEffect.doesDamage)
+                {
+                    ApplyDamage(enemyStatusEffect.Target.GetComponent<SetEnemyUI>().enemy, Mathf.RoundToInt(enemyStatusEffect.statusEffect.DOTAmount));
+                }
+                if (enemyUI.enemy.GetEffect(enemyStatusEffect.statusEffect.effectName) != null)
+                {
+                    enemyUI.enemy.GetEffect(enemyStatusEffect.statusEffect.effectName).duration = enemyStatusEffect.statusEffect.duration;
+                }
+                else
+                {
+                    enemyUI.enemy.ApplyEffect(enemyStatusEffect.statusEffect);
+                    enemyUI.EnableStatusEffect(enemyStatusEffect.statusEffect);
+                }
+
                 yield return new WaitForSeconds(1); //do animation here
                 break;
             case EnemySummonEvent enemySummon:
