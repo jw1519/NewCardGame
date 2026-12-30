@@ -24,7 +24,7 @@ public class PlayerStrengthEffect : StatusEffectData
             if (card.GetComponent<SetCardUI>().card is AttackCard)
             {
                 AttackCard attackCard = card.GetComponent<SetCardUI>().card as AttackCard;
-                attackCard.ResetDamage();
+                attackCard.DecreaseDamage(DOTAmount);
                 attackCard.UpdateDescritpion();
                 card.GetComponent<SetCardUI>().UpdateDescriptionText();
             }
