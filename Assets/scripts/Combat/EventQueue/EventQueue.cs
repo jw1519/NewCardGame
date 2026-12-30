@@ -86,7 +86,6 @@ public class EventQueue : MonoBehaviour
                     characterUI.character.ApplyEffect(playerAddStatusEffect.Effect);
                     characterUI.EnableStatusEffect(playerAddStatusEffect.Effect);
                 }
-
                 yield return new WaitForSeconds(1); //do animation here
                 break;
 
