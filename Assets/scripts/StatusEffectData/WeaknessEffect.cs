@@ -8,7 +8,6 @@ public class WeaknessEffect : StatusEffectData
 {
     public override void ApplyEffect(GameObject target)
     {
-        Debug.Log(target.name);
         if (target.GetComponent<SetCharacterUI>())
         {
             applyOnEnemy = false;

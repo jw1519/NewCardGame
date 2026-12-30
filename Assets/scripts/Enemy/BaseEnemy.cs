@@ -162,6 +162,7 @@ namespace Enemy
         public void DecreaseDamage(float multiplier)
         {
             damage = Mathf.RoundToInt(damage / multiplier);
+            Debug.Log($"Enemy damage decreased to {damage}");
         }
     }
     public enum EnemyAction

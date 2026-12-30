@@ -51,11 +51,7 @@ issues:
 the card that drwas a random card from deck is taking more energy than it should. need to fix this (only happends sometimes))
 cure ability that makes player not beable to see enemy health.
 gaps between cards in hand sometimes
-weakness doesnt effect the enemies current attack. need to fix this
 relics added cards twice (think fixed)
 
 cards when clicked block the enemy in the centre of the screen. need to fix this (move where cards are displayed or ajust enemy positions)
 
-save rooms gets an error sometimes unsure why.
-
-when either strength or weakness ends it resets cards to normal damage.

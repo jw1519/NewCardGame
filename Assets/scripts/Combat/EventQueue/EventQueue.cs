@@ -120,6 +120,7 @@ public class EventQueue : MonoBehaviour
                 else
                 {
                     enemyUI.enemy.ApplyEffect(enemyStatusEffect.statusEffect);
+                    enemyStatusEffect.statusEffect.ApplyEffect(enemyStatusEffect.Target);
                     enemyUI.EnableStatusEffect(enemyStatusEffect.statusEffect);
                 }
 
