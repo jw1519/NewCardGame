@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Card.StatusEffectCard
   cardName: Weakness
   cardSprite: {fileID: 0}
-  cardType: 0
+  cardType: 2
   cardEnergy: 0
   description: Apply Weakness for 2
   isInHand: 0
