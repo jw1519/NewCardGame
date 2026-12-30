@@ -31,6 +31,15 @@ public class ShopManager : MonoBehaviour
         if (instance == null)
             instance = this;
     }
+    // Load all cards and items from resources folder into the lists
+    private void Start()
+    {
+        BaseCard[] allCards = Resources.LoadAll<BaseCard>("CardSO");
+        cards.AddRange(allCards);
+
+        BaseItem[] allItems = Resources.LoadAll<BaseItem>("ItemSO");
+        items.AddRange(allItems);
+    }
     public void SetUpShop()
     {
         for (int i = 0; i < maxCardPackAmount; i++ )

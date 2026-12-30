@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d156b9f417efd9f49bde954bceb060ec, type: 3}
-  m_Name: StrengthEffectCard
+  m_Name: Strength
   m_EditorClassIdentifier: Assembly-CSharp::Card.StatusEffectCard
   cardName: Strength
   cardSprite: {fileID: 21300000, guid: 4737458a873698843a310c4d17bfefb4, type: 3}

@@ -19,10 +19,11 @@ card ideas:
 
 attack:
 true damage - ignore shield but does low damage - maybe
+attack and then draw a card
 
 ability:
-weakness for a few turns
 every time player takes damage they draw a cards
+
 
 add a button to veiw deck when looking at map
 
