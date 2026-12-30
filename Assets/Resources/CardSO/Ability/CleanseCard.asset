@@ -16,9 +16,10 @@ MonoBehaviour:
   cardSprite: {fileID: 21300000, guid: 4737458a873698843a310c4d17bfefb4, type: 3}
   cardType: 2
   cardEnergy: 1
-  description: Cleanse character of all current status effects
+  description: Cleanse selected of all current status effects
   isInHand: 0
   isSingleUse: 0
   usedOnEnemy: 0
+  isUpgraded: 0
   cardRarety: 1
   characterUI: {fileID: 0}

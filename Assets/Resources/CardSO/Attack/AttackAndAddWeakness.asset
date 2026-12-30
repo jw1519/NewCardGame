@@ -16,7 +16,7 @@ MonoBehaviour:
   cardSprite: {fileID: 21300000, guid: 4737458a873698843a310c4d17bfefb4, type: 3}
   cardType: 0
   cardEnergy: 2
-  description: Attack for 3 damage and apply Weakness for 2
+  description: deal 3 damage and apply weakness for 2 turns
   isInHand: 0
   isSingleUse: 0
   usedOnEnemy: 1
