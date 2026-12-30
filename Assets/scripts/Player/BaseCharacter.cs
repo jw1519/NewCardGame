@@ -125,6 +125,7 @@ namespace Character
             else
             {
                 activeEffects.Add(Instantiate(data));
+                data.ApplyEffect(animator.gameObject);
             }
         }
         public void UpdateEffect()

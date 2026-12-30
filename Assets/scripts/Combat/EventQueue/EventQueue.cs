@@ -73,14 +73,19 @@ public class EventQueue : MonoBehaviour
                 break;
             case PlayerAddStatusEffectEvent playerAddStatusEffect:
                 SetCharacterUI characterUI = playerAddStatusEffect.Target.GetComponent<SetCharacterUI>();
-                characterUI.character.ApplyEffect(playerAddStatusEffect.Effect);
-                characterUI.EnableStatusEffect(playerAddStatusEffect.Effect);
                 if (playerAddStatusEffect.Effect.doesDamage)
                 {
                     ApplyDamage(playerAddStatusEffect.Target.GetComponent<SetCharacterUI>().character, Mathf.RoundToInt(playerAddStatusEffect.Effect.DOTAmount));
                 }
+                if (characterUI.character.GetEffect(playerAddStatusEffect.Effect.effectName) != null)
+                {
+                    characterUI.character.GetEffect(playerAddStatusEffect.Effect.effectName).duration = playerAddStatusEffect.Effect.duration;
+                }
                 else
-                    playerAddStatusEffect.Effect.ApplyEffect(playerAddStatusEffect.Target);
+                {
+                    characterUI.character.ApplyEffect(playerAddStatusEffect.Effect);
+                    characterUI.EnableStatusEffect(playerAddStatusEffect.Effect);
+                }
 
                 yield return new WaitForSeconds(1); //do animation here
                 break;

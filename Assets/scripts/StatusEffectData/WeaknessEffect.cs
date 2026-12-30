@@ -22,7 +22,7 @@ public class WeaknessEffect : StatusEffectData
                 }
             }
         }
-        else
+        else if (target.GetComponent<SetEnemyUI>())
         {
             applyOnEnemy = true;
             target.GetComponent<SetEnemyUI>().enemy.DecreaseDamage(DOTAmount);
