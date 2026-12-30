@@ -23,6 +23,15 @@ attack and then draw a card
 
 ability:
 every time player takes damage they draw a cards
+permently get rid of a card from your hand.
+lose hp but gain something else (maybe draw a card or gain energy)
+deal thorn damage to enemies when they attack you (maybe)
+double your shield for a turn
+double the next attack card you play
+draw cards and then discard cards (maybe)
+get rid of cards in hand and draw cards equal to the amount of cards you got rid of
+draw cards until you have a full hand
+gaine cards that take no enegry to use
 
 
 add a button to veiw deck when looking at map
